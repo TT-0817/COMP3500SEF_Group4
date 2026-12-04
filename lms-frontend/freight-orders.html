@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freight Order Management - LMS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="dashboard.html" class="navbar-brand">Logistics Management System</a>
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="freight-orders.html">Orders</a></li>
+        <li><a href="inventory.html">Inventory</a></li>
+        <li><a href="scheduling.html">Scheduling</a></li>
+        <li><a href="tracking.html">Tracking</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="#" onclick="logout(); return false;">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 style="margin-bottom: 20px;">Freight Order Management</h2>
+
+    <!-- Add Order Form -->
+    <div class="stat-card" style="margin-bottom: 24px;">
+      <h3 style="font-size: 18px; color: var(--text-primary); margin-bottom: 20px;">New Order</h3>
+      <form id="order-form" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="order-customer">Customer Name *</label>
+          <input type="text" id="order-customer" placeholder="e.g. Chan Tai Man" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="order-dest">Destination *</label>
+          <input type="text" id="order-dest" placeholder="e.g. Kowloon, Hong Kong" required>
+        </div>
+
+        <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;">
+          <button type="reset" class="btn btn-danger" style="width: auto;">Clear</button>
+          <button type="submit" class="btn btn-primary" style="width: auto;">+ Add Order</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Order List -->
+    <div class="data-table" style="padding: 24px;">
+      <h3 style="margin-bottom: 16px;">Order List</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Order Number</th>
+            <th>Customer Name</th>
+            <th>Destination</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="orders-table-body">
+          <!-- Orders populated dynamically by js/freight-orders.js -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/freight-orders.js"></script>
+</body>
+</html>

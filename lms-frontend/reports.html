@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports & Excel Export - LMS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="dashboard.html" class="navbar-brand">Logistics Management System</a>
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="freight-orders.html">Orders</a></li>
+        <li><a href="inventory.html">Inventory</a></li>
+        <li><a href="scheduling.html">Scheduling</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="#" onclick="logout(); return false;">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 style="margin-bottom:20px;">Basic Reporting - Excel Export</h2>
+
+    <!-- 數據摘要卡片 -->
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <h3>Total Orders</h3>
+        <div class="value" id="rep-orders">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Inventory Items</h3>
+        <div class="value" id="rep-inventory">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Delivery Schedules</h3>
+        <div class="value" id="rep-deliveries">0</div>
+      </div>
+    </div>
+
+    <!-- 匯出按鈕區 -->
+    <div class="data-table" style="padding:24px;">
+      <h3 style="margin-bottom:16px;">Download Excel Reports (.xlsx)</h3>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
+        <button onclick="downloadExcel('/reports/orders/excel', 'Orders_Report.xlsx')" class="btn btn-primary">
+           Export Orders Report
+        </button>
+        <button onclick="downloadExcel('/reports/inventory/excel', 'Inventory_Report.xlsx')" class="btn btn-primary">
+           Export Inventory Report
+        </button>
+        <button onclick="downloadExcel('/reports/delivery/excel', 'Delivery_Report.xlsx')" class="btn btn-primary">
+           Export Delivery Report
+        </button>
+        <button onclick="downloadExcel('/reports/all/excel', 'LMS_Full_Report.xlsx')" class="btn btn-success">
+           Export All-in-One Excel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

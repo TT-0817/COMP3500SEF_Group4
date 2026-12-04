@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Package Tracking - LMS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="dashboard.html" class="navbar-brand">Logistics Management System</a>
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="scheduling.html">Scheduling</a></li>
+        <li><a href="tracking.html">Tracking</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="#" onclick="logout(); return false;">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 style="margin-bottom:20px;">Package Tracking</h2>
+
+    <!-- 搜尋列 -->
+    <div class="stat-card" style="margin-bottom:24px;">
+      <form id="tracking-search-form" style="display:flex; gap:12px;">
+        <input type="text" id="tracking-input" placeholder="Enter Order No (e.g. FO-...) or Tracking No (e.g. TRK-...)" required style="flex:1; padding:12px; border:2px solid var(--border-color); border-radius:8px;">
+        <button type="submit" class="btn btn-primary" style="width:auto;">Track Shipment</button>
+      </form>
+    </div>
+
+    <div id="tracking-error" class="message error" style="display:none;"></div>
+
+    <!-- 查詢結果區 -->
+    <div id="tracking-result" class="hidden">
+      <!-- 物流狀況 & 買家資料 -->
+      <div class="dashboard-grid">
+        <div class="stat-card">
+          <h3>Order / Tracking Info</h3>
+          <p><strong>Order No:</strong> <span id="res-orderNo"></span></p>
+          <p><strong>Tracking No:</strong> <span id="res-trackingNo"></span></p>
+          <p><strong>Current Status:</strong> <span id="res-status" style="color:var(--primary-color); font-weight:bold;"></span></p>
+          <p><strong>Delivery Method:</strong> <span id="res-method"></span></p>
+          <p><strong>Scheduled Date:</strong> <span id="res-date"></span></p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Buyer Information</h3>
+          <p><strong>Name:</strong> <span id="res-buyer-name"></span></p>
+          <p><strong>Phone:</strong> <span id="res-buyer-phone"></span></p>
+          <p><strong>Email:</strong> <span id="res-buyer-email"></span></p>
+          <p><strong>Address:</strong> <span id="res-buyer-address"></span></p>
+        </div>
+      </div>
+
+      <!-- 物流軌跡時間軸 -->
+      <div class="data-table" style="padding:20px; margin-bottom:24px;">
+        <h3 style="margin-bottom:14px;">Logistics Timeline</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Location</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody id="res-timeline"></tbody>
+        </table>
+      </div>
+
+      <!-- 狀態通知紀錄與手動發送 -->
+      <div class="data-table" style="padding:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3>Status Notifications</h3>
+          <button id="send-notify-btn" class="btn btn-success" style="width:auto; padding:8px 16px; font-size:14px;"> Send Status Notification</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Sent At</th>
+              <th>Channel</th>
+              <th>Recipient</th>
+              <th>Message</th>
+              <th>Read</th>
+            </tr>
+          </thead>
+          <tbody id="res-notifications"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>

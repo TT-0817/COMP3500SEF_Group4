@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management - LMS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="dashboard.html" class="navbar-brand">Logistics Management System</a>
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="freight-orders.html">Orders</a></li>
+        <li><a href="inventory.html">Inventory</a></li>
+        <li><a href="scheduling.html">Scheduling</a></li>
+        <li><a href="tracking.html">Tracking</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="#" onclick="logout(); return false;">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 style="margin-bottom: 20px;">Inventory Management</h2>
+
+    <!-- Low Stock Alert -->
+    <div class="message error" id="alert-card" style="display: none;">
+      <h3 style="margin-bottom: 8px;">⚠️ Low Stock Alert</h3>
+      <ul id="alert-list" style="margin-left: 20px;"></ul>
+    </div>
+
+    <!-- Add Inventory Item Form -->
+    <div class="stat-card" style="margin-bottom: 24px;">
+      <h3 style="font-size: 18px; color: var(--text-primary); margin-bottom: 20px;">Add Inventory Item</h3>
+      <form id="inventory-form" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="inv-sku">SKU (Optional)</label>
+          <input type="text" id="inv-sku" placeholder="Auto-generated if left empty">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="inv-name">Product Name *</label>
+          <input type="text" id="inv-name" placeholder="e.g. Wireless Mouse" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="inv-category">Category *</label>
+          <select id="inv-category" required>
+            <option value="">-- Select Category --</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Food">Food</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="inv-qty">Initial Quantity</label>
+          <input type="number" id="inv-qty" placeholder="0" value="0" min="0" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="inv-min">Minimum Stock Level</label>
+          <input type="number" id="inv-min" placeholder="10" value="10" min="0" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="inv-unit">Unit</label>
+          <input type="text" id="inv-unit" placeholder="pcs / box / kg" value="pcs" required>
+        </div>
+
+        <div class="form-group" style="grid-column: 1 / -1; margin-bottom: 0;">
+          <label for="inv-location">Warehouse Location</label>
+          <input type="text" id="inv-location" placeholder="e.g. Warehouse A - Shelf 3" value="Warehouse A">
+        </div>
+
+        <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;">
+          <button type="reset" class="btn btn-danger" style="width: auto;">Clear</button>
+          <button type="submit" class="btn btn-primary" style="width: auto;">+ Add Item</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Inventory List -->
+    <div class="data-table" style="padding: 24px;">
+      <h3 style="margin-bottom: 16px;">Inventory List</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Minimum Stock</th>
+            <th>Status</th>
+            <th>Location</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inventory-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>

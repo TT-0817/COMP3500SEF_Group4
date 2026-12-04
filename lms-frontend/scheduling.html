@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipment Scheduling - LMS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="dashboard.html" class="navbar-brand">Logistics Management System</a>
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="freight-orders.html">Orders</a></li>
+        <li><a href="inventory.html">Inventory</a></li>
+        <li><a href="scheduling.html">Scheduling</a></li>
+        <li><a href="tracking.html">Tracking</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="#" onclick="logout(); return false;">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+      <h2>Shipment Scheduling (配送排程)</h2>
+      <button id="auto-schedule-btn" class="btn btn-success" style="width: auto;">⚡ Auto-Schedule Pending Orders</button>
+    </div>
+
+    <div id="schedule-msg" class="message" style="display: none;"></div>
+
+    <!-- Manual Schedule Creation Form -->
+    <div class="stat-card" style="margin-bottom: 24px;">
+      <h3 style="font-size: 18px; color: var(--text-primary); margin-bottom: 20px;">Manual Schedule Creation</h3>
+      <form id="schedule-form" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="sch-order">Freight Order *</label>
+          <select id="sch-order" required>
+            <option value="">-- Select Freight Order --</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="sch-method">Delivery Method *</label>
+          <select id="sch-method" required>
+            <option value="Standard">Standard (標準陸運)</option>
+            <option value="Express">Express (特急快遞)</option>
+            <option value="Air Freight">Air Freight (空運)</option>
+            <option value="Sea Freight">Sea Freight (海運)</option>
+            <option value="Self-Pickup">Self-Pickup (自取)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="sch-date">Scheduled Date & Time *</label>
+          <input type="datetime-local" id="sch-date" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="sch-driver">Driver Name</label>
+          <input type="text" id="sch-driver" placeholder="e.g. Chan Tai Man">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="sch-vehicle">Vehicle No</label>
+          <input type="text" id="sch-vehicle" placeholder="e.g. VAN-101">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="sch-phone">Buyer Phone</label>
+          <input type="text" id="sch-phone" placeholder="e.g. 9123 4567">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="sch-email">Buyer Email</label>
+          <input type="email" id="sch-email" placeholder="e.g. buyer@example.com">
+        </div>
+
+        <div class="form-group" style="grid-column: span 2; margin-bottom: 0;">
+          <label for="sch-notes">Notes</label>
+          <input type="text" id="sch-notes" placeholder="Optional delivery instructions">
+        </div>
+
+        <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;">
+          <button type="reset" class="btn btn-danger" style="width: auto;">Clear</button>
+          <button type="submit" class="btn btn-primary" style="width: auto;">+ Create Schedule</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Schedule List & Status Update -->
+    <div class="data-table" style="padding: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+        <h3>Schedule List</h3>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div class="form-group" style="margin-bottom: 0; min-width: 160px;">
+            <select id="filter-method" onchange="loadSchedules()" style="padding: 8px 12px; font-size: 14px;">
+              <option value="">All Methods</option>
+              <option value="Standard">Standard</option>
+              <option value="Express">Express</option>
+              <option value="Air Freight">Air Freight</option>
+              <option value="Sea Freight">Sea Freight</option>
+              <option value="Self-Pickup">Self-Pickup</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0; min-width: 160px;">
+            <select id="filter-status" onchange="loadSchedules()" style="padding: 8px 12px; font-size: 14px;">
+              <option value="">All Statuses</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Picked Up">Picked Up</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Out for Delivery">Out for Delivery</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Delayed">Delayed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tracking No</th>
+            <th>Order No</th>
+            <th>Buyer / Destination</th>
+            <th>Method</th>
+            <th>Scheduled Date</th>
+            <th>Driver / Vehicle</th>
+            <th>Status Update</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="schedules-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/scheduling.js"></script>
+</body>
+</html>
