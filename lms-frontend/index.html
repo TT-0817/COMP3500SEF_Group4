@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logistics Management System - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <h2>LMS Login</h2>
+      <div id="login-message" class="message" style="display:none;"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required placeholder="Please enter your email">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="Please enter your password">
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+      <p style="text-align:center; margin-top:20px;">
+        Don't have an account? <a href="register.html">Register now</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // 如果已登入，直接跳轉到儀表板
+    if (API.isAuthenticated()) {
+      window.location.href = 'dashboard.html';
+    }
+
+    // 綁定登入表單
+    document.getElementById('login-form').addEventListener('submit', Auth.login);
+  </script>
+</body>
+</html>

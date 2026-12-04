@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logistics Management System - Profile</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 導航列 -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="dashboard.html" class="navbar-brand">Logistics Management System</a>
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="#" onclick="Auth.logout(); return false;">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Profile Management</h1>
+
+    <!-- 個人資料顯示區 -->
+    <div id="profile-loading" class="loading">Loading...</div>
+    <div id="profile-content" class="hidden"></div>
+
+    <!-- 更新個人資料表單 -->
+    <div class="auth-card" style="max-width: 600px; margin-top: 20px;">
+      <h3>Edit Profile</h3>
+      <div id="profile-message" class="message" style="display:none;"></div>
+      <form id="update-profile-form">
+        <div class="form-group">
+          <label for="profile-username">Username</label>
+          <input type="text" id="profile-username" required>
+        </div>
+        <div class="form-group">
+          <label for="profile-email">Email</label>
+          <input type="email" id="profile-email" required>
+        </div>
+        <div class="form-group">
+          <label for="profile-firstName">First Name</label>
+          <input type="text" id="profile-firstName">
+        </div>
+        <div class="form-group">
+          <label for="profile-lastName">Last Name</label>
+          <input type="text" id="profile-lastName">
+        </div>
+        <div class="form-group">
+          <label for="profile-phone">Phone</label>
+          <input type="tel" id="profile-phone">
+        </div>
+        <div class="form-group">
+          <label for="profile-address">Address</label>
+          <input type="text" id="profile-address">
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </form>
+    </div>
+
+    <!-- 修改密碼表單 -->
+    <div class="auth-card" style="max-width: 600px; margin-top: 20px;">
+      <h3>Change Password</h3>
+      <div id="password-message" class="message" style="display:none;"></div>
+      <form id="change-password-form">
+        <div class="form-group">
+          <label for="current-password">Current Password</label>
+          <input type="password" id="current-password" required>
+        </div>
+        <div class="form-group">
+          <label for="new-password">New Password</label>
+          <input type="password" id="new-password" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label for="confirm-new-password">Confirm New Password</label>
+          <input type="password" id="confirm-new-password" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary">Change Password</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+  <script>
+    // 檢查登入狀態
+    if (!API.isAuthenticated()) {
+      window.location.href = 'index.html';
+    }
+
+    // 頁面載入後載入個人資料
+    document.addEventListener('DOMContentLoaded', () => {
+      Profile.loadProfile();
+    });
+
+    // 綁定更新個人資料表單
+    document.getElementById('update-profile-form').addEventListener('submit', Profile.updateProfile);
+    
+    // 綁定修改密碼表單
+    document.getElementById('change-password-form').addEventListener('submit', Profile.changePassword);
+
+  </script>
+</body>
+</html>
