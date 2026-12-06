@@ -134,7 +134,6 @@ COMP3500SEF_Group4/
 
 | Module | Base Path | Key Endpoints |
 | :--- | :--- | :--- |
-| **Health Check** | `/api/health` | `GET /` |
 | **Authentication** | `/api/auth` | `POST /register`, `POST /login`, `GET /me` |
 | **User Profile** | `/api/profile` | `GET /`, `PUT /`, `PUT /password` |
 | **Freight Orders** | `/api/freight-orders` | `GET /`, `POST /`, `PATCH /:id/status`, `DELETE /:id` |
